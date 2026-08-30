@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0D0A0B;
+  --foreground: #F5EBDD;
+  --primary: #6E1E35;
+  --secondary: #35152F;
+  --accent: #D4A84F;
+  --text-color: #F5EBDD;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-text-color: var(--text-color);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-outfit);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  overflow-x: hidden;
+}
+
+/* Custom Cursor Base */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: difference;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s ease, height 0.3s ease, background-color 0.3s ease, border 0.3s ease;
+}
+
+.custom-cursor.hover {
+  width: 50px;
+  height: 50px;
+  background-color: transparent;
+  border: 2px solid var(--accent);
+}
+
+/* Mouse Following Gradient */
+.mouse-gradient {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(110, 30, 53, 0.15) 0%, rgba(13, 10, 11, 0) 70%);
+  pointer-events: none;
+  z-index: -1;
+  transform: translate(-50%, -50%);
+}
+
+/* Hide scrollbar for a cleaner look */
+::-webkit-scrollbar {
+  display: none;
+}
